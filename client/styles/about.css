@@ -12,6 +12,8 @@
     --grey-three:#CCCCCC;
     --grey-four:#E6E6E6;
     --grey-five:#EFEEFC;
+    --dark-maroon:#670112;
+    --light-maroon:#b26673;
 }
 
 a{
@@ -408,10 +410,17 @@ li{
         flex-wrap: wrap;
         gap: 40px;
         align-items: center;
+        justify-content: center;
     }
 
     /* =====footer start===== */
+    .footer-bg-one {
+        display:none;
+    }
 
+    .footer-bg-two {
+       display: none;
+    }
 
     /* =====footer end===== */
 }
