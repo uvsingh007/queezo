@@ -49,7 +49,6 @@ document.addEventListener("DOMContentLoaded", async function () {
     );
 
     const data = await response.json();
-    console.log(data);
     if (Array.isArray(data)) {
       data.sort((a, b) => new Date(b.date) - new Date(a.date));
 
@@ -60,11 +59,13 @@ document.addEventListener("DOMContentLoaded", async function () {
             const languageResponse = await fetch(
               `${apiUrl}/languages/filter/${encodeURIComponent(
                 result.languageName
-              )}`
+              )}`,{
+                headers: {
+                  Authorization: `Bearer ${token}`,
+                },
+              }
             );
             const languageData = await languageResponse.json();
-
-            console.log("Language Data:", languageData);
 
             const historyItem = document.createElement("div");
             historyItem.classList.add("history-item");
