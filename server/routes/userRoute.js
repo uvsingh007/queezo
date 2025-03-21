@@ -6,6 +6,7 @@ const jwt = require("jsonwebtoken");
 const userRouter = express.Router();
 
 const uploadMiddleware = require("../middleware/uploadImage");
+const auth = require("../middleware/auth.middleware");
 /**
  * @swagger
  * tags:
@@ -40,9 +41,8 @@ const uploadMiddleware = require("../middleware/uploadImage");
  *       500:
  *         description: Internal Server Error
  */
-userRouter.get("/user/:userId", async (req, res) => {
+userRouter.get("/user/:userId", auth ,async (req, res) => {
   const userId = req.params.userId;
-
   try {
     const user = await UserModel.findById(userId);
 
@@ -50,8 +50,8 @@ userRouter.get("/user/:userId", async (req, res) => {
       return res.status(404).json({ message: "User not found" });
     }
 
-    const { username, image, totalScore } = user;
-    res.status(200).json({ username, image, totalScore });
+    const { username, image, totalScore, role } = user;
+    res.status(200).json({ username, image, totalScore, role });
   } catch (error) {
     console.error(error.message);
     res.status(500).json({ message: "Internal Server Error" });
@@ -81,7 +81,7 @@ userRouter.get("/user/:userId", async (req, res) => {
  *       500:
  *         description: Internal Server Error
  */
-userRouter.get("/user", async (req, res) => {
+userRouter.get("/user", auth, async (req, res) => {
   try {
     const sortOpt = req.query.sort || "totalScore";
     const sortOrder = req.query.order === "desc" ? -1 : 1;

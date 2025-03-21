@@ -1,4 +1,4 @@
-const apiUrl = "https://variable-sculptress-6789-e41a.onrender.com";
+const apiUrl = "http://localhost:3000";
 const userId = localStorage.getItem("userId");
 const token = localStorage.getItem("token");
 
@@ -40,7 +40,7 @@ const historyContainer = document.querySelector(".history-container");
 document.addEventListener("DOMContentLoaded", async function () {
   try {
     const response = await fetch(
-      `https://variable-sculptress-6789-e41a.onrender.com/results`,
+      `http://localhost:3000/results`,
       {
         headers: {
           Authorization: `Bearer ${token}`,

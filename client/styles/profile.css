@@ -45,7 +45,7 @@ body{
     align-items: center;
     color: white;
     font-size: 30px;
-    margin-bottom: 150px;
+    margin-bottom: 100px;
 }
 
 .top-section>img{
@@ -267,10 +267,6 @@ body{
     gap: 20px;
 }
 
-.leader-card>img{
-    
-}
-
 .leader-rank{
     padding:5px 10px;
     border: 3px solid var(--grey-three);
@@ -286,6 +282,12 @@ body{
 .leader-details>p:nth-child(2){
     color: var(--grey-two);
     font-size: 16px;
+}
+
+.admin-sec{
+    text-align: right;
+    margin-bottom: 50px;
+    padding-right: 5%;
 }
 
 @media (max-width:950px){

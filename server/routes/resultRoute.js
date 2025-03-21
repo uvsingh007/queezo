@@ -78,7 +78,7 @@ router.get('/:userId' ,async (req, res) => {
  *             example:
  *               msg: Internal Server Error
  */
-router.get('/',async (req, res) => {
+router.get('/',auth,async (req, res) => {
     try {
       const results = await Result.find({ });
       res.status(200).json(results);

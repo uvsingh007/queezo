@@ -2,7 +2,7 @@ const totalLanguage = document.getElementById("totalLanguage");
 const totalQuestion = document.getElementById("totalQuestion");
 const totalUsers = document.getElementById("totalUsers");
 
-const url = "https://variable-sculptress-6789-e41a.onrender.com";
+const url = "http://localhost:3000";
 let token = localStorage.getItem("token");
 console.log(token);
 const fetchData = async (endpoint) => {

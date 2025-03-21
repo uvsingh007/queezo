@@ -1,16 +1,9 @@
-const BASE_URL = "https://variable-sculptress-6789-e41a.onrender.com";
-
+// const BASE_URL = "http://localhost:3000";
+const BASE_URL = "http://localhost:3000";
 document.addEventListener("DOMContentLoaded", async function () {
-  let model = {
-    resultTitle: "quiz",
-    userId: localStorage.getItem("userId"),
-    questions: [],
-    answers: [],
-    correctAnswer: [],
-    totalScore: 0,
-    correctCount: 0,
-    incorrectCount: 0,
-  };
+  if (!localStorage.getItem('token')) {
+    window.location.href = 'login.html';
+  } 
 
   let resultData = {
     userId: localStorage.getItem("userId"),
@@ -21,10 +14,9 @@ document.addEventListener("DOMContentLoaded", async function () {
     totalScore: 0,
     correctCount: 0,
     incorrectCount: 0,
-    recordingPath: null, // Initialize recordingPath to null
+    recordingPath: null, 
   };
 
-  const codeContainer = document.getElementById("codeContainer");
   let question = [];
   let currentQuestionIndex = 0;
   let score = 0;
@@ -34,7 +26,12 @@ document.addEventListener("DOMContentLoaded", async function () {
   let timerInterval;
   let incorrectAnswer = 0;
   let rightAnswer = [];
-
+  let mediaRecorder;
+  let recordPath;
+  const language = localStorage.getItem("lang") || "";
+  const token = localStorage.getItem("token")
+  
+  const codeContainer = document.getElementById("codeContainer");
   const questionCountElement = document.getElementById("question-count");
   const questionTextElement = document.getElementById("question-text");
   const optionsContainers = Array.from({ length: 4 }, (_, index) =>
@@ -45,6 +42,10 @@ document.addEventListener("DOMContentLoaded", async function () {
   const scoreElement = document.getElementById("score");
 
   submitButton.addEventListener("click", handleOptionSubmission);
+  nextButton.addEventListener("click", handleNextButtonClick);
+  window.handleNextButtonClick = handleNextButtonClick;
+
+  await fetchQuestions(language);
 
   function handleOptionSubmission() {
     lockOptions();
@@ -79,6 +80,8 @@ document.addEventListener("DOMContentLoaded", async function () {
     selectedOption.classList.add("correct");
     score += 10;
     scoreElement.textContent = score;
+    console.log();
+    
   }
 
   function handleIncorrectAnswer(selectedOption, currentQuestion) {
@@ -86,8 +89,6 @@ document.addEventListener("DOMContentLoaded", async function () {
     selectedOption.classList.add("wrong");
     optionsContainers[currentQuestion.answerIndex].classList.add("correct");
   }
-
-  nextButton.addEventListener("click", handleNextButtonClick);
 
   function handleNextButtonClick() {
     clearOptionSelection();
@@ -104,11 +105,11 @@ document.addEventListener("DOMContentLoaded", async function () {
       endQuiz();
     }
   }
+
   function updateProgressBar() {
     let progress = (currentQuestionIndex / 8) * 100;
     document.querySelector(".progress").style.width = progress + "%";
   }
-  window.handleNextButtonClick = handleNextButtonClick;
 
   function resetOptionsContainers() {
     optionsContainers.forEach((container) =>
@@ -235,7 +236,6 @@ document.addEventListener("DOMContentLoaded", async function () {
       selectedOptionIndex = null;
     }
   }
-  let mediaRecorder;
 
   async function startRecording() {
     try {
@@ -259,14 +259,6 @@ document.addEventListener("DOMContentLoaded", async function () {
           }
         };
 
-        mediaRecord.onstop = () => {
-          const recordedBlob = new Blob(recordedChunks, { type: "video/webm" });
-          postRecordingToServer(recordedBlob, (recordingPath) => {
-            resultData.recordingPath = recordingPath;
-            submitResults(resultData);
-          });
-        };
-
         mediaRecord.start();
 
         console.log("Accessing camera...");
@@ -276,6 +268,15 @@ document.addEventListener("DOMContentLoaded", async function () {
         console.log("Updating...");
         await update();
         console.log("Update successful.");
+
+        mediaRecord.onstop = () => {
+          const recordedBlob = new Blob(recordedChunks, { type: "video/webm" });
+          postRecordingToServer(recordedBlob, (recordingPath) => {
+            resultData.recordingPath = recordingPath;
+            submitResults(resultData);
+          });
+        };
+
       } else {
         alert(
           "Screen share canceled. Please reload the page when you are ready."
@@ -292,14 +293,14 @@ document.addEventListener("DOMContentLoaded", async function () {
   }
 
   async function checkScreenShareReadiness() {
-    console.log("Entering checkScreenShareReadiness");
+    // console.log("Entering checkScreenShareReadiness");
     return new Promise(function (resolve) {
       try {
         const isReady = confirm(
           "Are you ready to share your screen? Click OK when ready."
         );
 
-        if (isReady || isReady === undefined) {
+        if (isReady) {
           console.log("Resolved with true in checkScreenShareReadiness");
           resolve(true);
         } else {
@@ -324,7 +325,6 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
     localStorage.removeItem("mediaRecorder");
   }
-  let recordPath;
 
   async function postRecordingToServer(blob, callback) {
     try {
@@ -353,14 +353,15 @@ document.addEventListener("DOMContentLoaded", async function () {
 
   async function fetchQuestions(language) {
     try {
-      const response = await fetch(`${BASE_URL}/questions?lang=${language}`);
-      console.log(language);
+      const response = await fetch(`${BASE_URL}/questions?lang=${language}`,{
+        headers:{
+          Authorization:`Bearer ${token}`
+        }
+      });
       const data = await response.json();
-      console.log(data);
-
-      if (data.msg && Array.isArray(data.msg)) {
-        if (data.msg.length > 0) {
-          questions = data.msg;
+      if (data.result && Array.isArray(data.result)) {
+        if (data.result.length > 0) {
+          questions = data.result;
           startRecording();
           startQuiz();
         } else {
@@ -392,19 +393,6 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
   }
 
-  // Get language from localStorage
-  let language = localStorage.getItem("lang") || "";
-  if (language === "javaScript") {
-    language = "JavaScript";
-  } else if (language === "C++") {
-    language = "c%2B%2B";
-  } else if (language === "HTML/CSS") {
-    language = "html%2Fcss";
-  }
-
-  // Fetch Questions
-  await fetchQuestions(language);
-
   async function submitResults(resultDataz) {
     resultData = {
       userId: localStorage.getItem("userId"),
@@ -421,7 +409,6 @@ document.addEventListener("DOMContentLoaded", async function () {
     console.log(resultData);
     localStorage.setItem("resultData", JSON.stringify(resultData));
 
-    const token = localStorage.getItem("token");
     try {
       const response = await fetch(`${BASE_URL}/results/add`, {
         method: "POST",
@@ -439,7 +426,7 @@ document.addEventListener("DOMContentLoaded", async function () {
       }
       setTimeout(function () {
         window.location.href = "../pages/result.html";
-      }, 500);
+      }, 100);
     } catch (error) {
       console.error("Error submitting results:", error);
     }
@@ -451,12 +438,12 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     try {
       const userResponse = await fetch(
-        `https://variable-sculptress-6789-e41a.onrender.com/users/${userId}`,
+        `http://localhost:3000/users/${userId}`,
         {
           method: "PATCH",
           headers: {
             "Content-Type": "application/json",
-            Authorization: `Bearer ${localStorage.getItem("token")}`,
+            Authorization: `Bearer ${token}`,
           },
           body: JSON.stringify({ totalScore: tot }),
         }
@@ -573,15 +560,6 @@ document.addEventListener("DOMContentLoaded", async function () {
         });
     });
   }
-
-  if (
-    navigator.mediaDevices &&
-    navigator.mediaDevices.getUserMedia &&
-    navigator.mediaDevices.getDisplayMedia
-  ) {
-    // Ask for screen share readiness
-  }
-  // Check if getUserMedia and screen sharing are supported
 
   // Make Draggable function
   function makeDraggable(element) {

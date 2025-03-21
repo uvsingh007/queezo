@@ -1,6 +1,7 @@
 const sign_in_btn = document.querySelector("#sign-in-btn");
 const sign_up_btn = document.querySelector("#sign-up-btn");
 const container = document.querySelector(".container");
+localStorage.clear();
 
 sign_up_btn.addEventListener("click", () => {
   container.classList.add("sign-up-mode");
@@ -27,7 +28,7 @@ document.addEventListener('DOMContentLoaded', function () {
       password: password,
     };
 
-    fetch('https://variable-sculptress-6789-e41a.onrender.com/users/login', {
+    fetch('http://localhost:3000/users/login', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -42,7 +43,7 @@ document.addEventListener('DOMContentLoaded', function () {
           localStorage.setItem('totalScoreOfUser', data.totalScore);
           localStorage.setItem('name', data.username);
           localStorage.setItem('userProfileImage', data.image);
-          console.log(data.token)
+          localStorage.setItem('role',data.role)
           showMessage(messageWrapper, 'Login Successful', 'green');
           setTimeout(() => {
             window.location.href = '../pages/dashboard.html';
@@ -86,12 +87,8 @@ document.addEventListener('DOMContentLoaded', function () {
       password,
     };
   
-    // if (imageFile) {
-    //   requestData.image = imageFile;
-    // }
-  
     try {
-      const response = await fetch('https://variable-sculptress-6789-e41a.onrender.com/users/signup', {
+      const response = await fetch('http://localhost:3000/users/signup', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

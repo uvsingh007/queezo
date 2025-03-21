@@ -1,4 +1,4 @@
-const apiUrl = 'https://variable-sculptress-6789-e41a.onrender.com';
+const apiUrl = 'http://localhost:3000';
 const userId = localStorage.getItem("userId");
 const historyContainer = document.querySelector('.history-container');
 const token = localStorage.getItem('token');
@@ -17,15 +17,16 @@ document.addEventListener('DOMContentLoaded', async function () {
         });
 
         const data = await response.json();
-        console.log(data);
         if (Array.isArray(data)) {
             await Promise.all(data.map(async (result) => {
                 try {
           
-                    const languageResponse = await fetch(`${apiUrl}/languages/filter/${encodeURIComponent(result.languageName)}`);
+                    const languageResponse = await fetch(`${apiUrl}/languages/filter/${encodeURIComponent(result.languageName)}`, {
+                        headers: {
+                            "Authorization": `Bearer ${token}`,
+                        }
+                    });
                     const languageData = await languageResponse.json();
-
-                    console.log('Language Data:', languageData);
 
                     const historyItem = document.createElement('div');
                     historyItem.classList.add('history-item');
@@ -69,7 +70,6 @@ document.addEventListener('DOMContentLoaded', async function () {
 
                     historyItem.addEventListener('click', () => {
                         localStorage.setItem('resultData', JSON.stringify(result));
-                        console.log(localStorage.getItem('resultData'));
                         window.location.href = 'review.html';
                     });
 

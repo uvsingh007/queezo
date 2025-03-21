@@ -21,3 +21,5 @@ close.addEventListener("click", () => {
 loginSignup.addEventListener("click", () => {
   window.location.href = "./pages/login.html";
 });
+
+localStorage.clear()

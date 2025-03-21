@@ -1,13 +1,11 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const socket = io("https://variable-sculptress-6789-e41a.onrender.com", {
+  const socket = io("http://localhost:3000", {
     transports: ["websocket"],
   });
   const backButton =  document.getElementById("back-button");
   backButton.addEventListener("click",()=>{
       window.history.back();
   })
-
-  // https://variable-sculptress-6789-e41a.onrender.com
 
   const roomSetupSection = document.getElementById("room-setup-section");
   const quizSection = document.getElementById("quiz-section");

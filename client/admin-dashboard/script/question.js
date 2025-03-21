@@ -2,7 +2,7 @@
 document.addEventListener('DOMContentLoaded', async () => {
     const languageList = document.getElementById('language-list');
     
-    const response = await fetch('https://variable-sculptress-6789-e41a.onrender.com/languages');
+    const response = await fetch('http://localhost:3000/languages');
     const languages = await response.json();
     console.log(languages)
     languages.forEach(language => {
@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const languageImage = document.createElement('img');
     const languageUpdateButton = document.createElement('button');
     const languageDeleteButton = document.createElement('button');
-    const imageURL = `https://variable-sculptress-6789-e41a.onrender.com/${languages.languageImage}`
+    const imageURL = `http://localhost:3000/${languages.languageImage}`
     languageTitle.textContent = languages.languageTitle  ;
     languageImage.src = imageURL;
     languageUpdateButton.textContent = "Update" ;

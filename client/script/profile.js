@@ -14,18 +14,32 @@ const logoutButton = document.getElementById("logout-button");
 const statsQuizCount = document.getElementById("stats-question-count");
 const totalQuizCount =document.getElementById("total-questions-count");
 const answeredQuizCount = document.getElementById("total-answered")
-const userProfileImage = document.getElementById("userProfileImage")
+const userProfileImage = document.getElementById("userProfileImage");
+const adminSection=  document.getElementById("admin-section");
+const role = localStorage.getItem("role");
 let userData;
 let userQuiz;
 var a = document.createElement("a");
 a.href = "#";
 
-const url = "https://variable-sculptress-6789-e41a.onrender.com";
+const url = "http://localhost:3000";
+const userId = localStorage.getItem('userId');
+const token = localStorage.getItem('token');
 
 username.innerHTML = localStorage.getItem("name");
 point.innerHTML = localStorage.getItem("totalScoreOfUser");
 userProfileImage.src = `${url}/${localStorage.getItem("userProfileImage")||"../assets/images/boy.png"}`;
 
+if(role=='Admin'){
+  const adminButton = document.createElement("button");
+  adminButton.className="admin-btn"
+  adminButton.innerText="Admin Dashboard"
+  adminButton.addEventListener("click",()=>{
+    window.location.href="./../admin-dashboard/pages/index.html"
+  })
+  adminSection.appendChild(adminButton)
+
+}
 
 stats.addEventListener("click", () => {
   leaderboard.classList.remove("selected");
@@ -84,7 +98,6 @@ function updateStats(data){
   totalQuizCount.innerText=data.length*10;
   let totalAnswer=0;
   data.forEach((ele)=>{
-    console.log(ele.correctCount);
     totalAnswer+=Number(ele.correctCount)
   })
   answeredQuizCount.innerText=totalAnswer
@@ -93,12 +106,16 @@ function updateStats(data){
 const fetchData = async (endpoint) => {
   try {
     const res = await fetch(
-      `${url}/${endpoint}?sort=totalScore&order=desc`
+      `${url}/${endpoint}?sort=totalScore&order=desc`,
+      {
+        headers: {
+            "Authorization": `Bearer ${token}`,
+        }
+    }
     );
     const data = await res.json();
     userData = data
     updateRank(data);
-    console.log(data);
     appendLeaderboard(data);
   } catch (error) {
     console.log(error);
@@ -115,8 +132,6 @@ function updateUsername(data) {
 
 const fetchQuiz =async () => {
   try{
-  const userId = localStorage.getItem("userId");
-  const token = localStorage.getItem("token")
   const res = await fetch(`${url}/results/${userId}`,{
     headers:{
       "Content-Type":"application/json",
@@ -127,7 +142,6 @@ const fetchQuiz =async () => {
   userQuiz = data;
   updateQuizCount(data);
   updateStats(data)
-  console.log(data);
 } catch (error) {
   console.log(error);
 }
@@ -198,7 +212,7 @@ const appendLeaderboard = (data) => {
 };
 /////////////////////////////badges rendering////////////
 document.addEventListener("DOMContentLoaded", async () => {
-  const url = "https://variable-sculptress-6789-e41a.onrender.com";
+  const url = "http://localhost:3000";
 
   const userId = localStorage.getItem("userId");
 
@@ -221,7 +235,12 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 async function fetchUserData(userId) {
   try {
-    const res = await fetch(`${url}/users/user/${userId}`);
+    const res = await fetch(`${url}/users/user/${userId}`,{
+      headers:{
+        "Content-Type":"application/json",
+        "Authorization":`Bearer ${token} `
+      }
+    });
     const data = await res.json();
     return data;
   } catch (error) {
@@ -272,9 +291,6 @@ function closeModal() {
 
 // Function to handle profile picture upload
 async function uploadProfilePicture() {
-  const userId = localStorage.getItem('userId');
-  const token = localStorage.getItem('token');
-
   const formData = new FormData();
   formData.append('profilePic', profilePicInput.files[0]);
 
@@ -313,12 +329,6 @@ async function uploadProfilePicture() {
         const formattedImagePath = `${url}/${imagePath}`
         userProfileImage.src = formattedImagePath;
         localStorage.setItem('userProfileImage', imagePath);
-
-    
-        console.log('Response from PATCH endpoint:', patchData.message);
-    
-        console.log(patchData.message);
-    
         closeModal();
       } else {
         console.error('Error: Image path not found in patchData');

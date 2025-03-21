@@ -43,21 +43,11 @@ const questionRouter = express.Router();
  *             example:
  *               msg: Internal Server Error
  */
-questionRouter.get("/", async (req, res) => {
+questionRouter.get("/", auth,async (req, res) => {
     try {
-        const { level, lang } = req.query;
-        const filter = {};
-
-        if (level) {
-            filter.level = level;
-        }
-
-        if (lang) {
-            filter.languageName = lang;
-        }
-
-        const question = await QuestionModel.find(filter);
-        res.status(200).send({ "msg": question });
+        const { lang } = req.query;
+        const question = await QuestionModel.find({languageName:{$regex:`^${lang}$`, $options:"i"}});
+        res.status(200).send({ "msg": "data found", result:question });
     } catch (error) {
         res.status(500).send({ "msg": error.message });
         console.log(error.message);

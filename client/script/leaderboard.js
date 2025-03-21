@@ -1,7 +1,8 @@
-const url = "https://variable-sculptress-6789-e41a.onrender.com";
+const url = "http://localhost:3000";
 const main = document.getElementById("leaderboard");
 const mainLeaderboard = document.getElementById("leader-container");
 const backButton = document.getElementById("back-button");
+const token = localStorage.getItem('token');
 
 backButton.addEventListener("click",()=>{
   window.history.back();
@@ -9,10 +10,14 @@ backButton.addEventListener("click",()=>{
 
 const fetchData = async () => {
   try {
-    let res = await fetch(`${url}/users/user?sort=totalScore&order=desc`);
+    let res = await fetch(`${url}/users/user?sort=totalScore&order=desc`,{
+      headers:{
+        "Content-Type":"application/json",
+        "Authorization":`Bearer ${token} `
+      }
+    });
     let data = await res.json();
     appendLeaderboard(data);
-    console.log(data);
     // appendScore(data);
   } catch (error) {
     console.log(error);

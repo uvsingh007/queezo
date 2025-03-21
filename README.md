@@ -14,7 +14,7 @@ Fullstack
 
 ## Deployed App
 - Frontend: [Link to deployed frontend](https://variable-sculptress-6789-zeta.vercel.app/)
-- Backend: [Link to deployed backend](https://variable-sculptress-6789-e41a.onrender.com)
+- Backend: [Link to deployed backend](http://localhost:3000)
 - Database: [Link to deployed database](mongodb+srv://masai:****@cluster0.rkxhwns.mongodb.net/quizApp?retryWrites=true&w=majority)
 
 ## Directory Structure

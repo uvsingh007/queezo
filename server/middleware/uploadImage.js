@@ -39,7 +39,6 @@ const uploadMiddleware = (imageKey) => {
         console.log("req.file",req.file);
         req.imagePath = path.join('uploads', req.file.filename).replace(/\\/g,'/');
       }
-
       next();
     });
   };

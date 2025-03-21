@@ -2,6 +2,7 @@ const express = require("express");
 const router = express.Router();
 const Language = require("../models/languageModel");
 const uploadMiddleware = require("../middleware/uploadImage");
+const auth = require("../middleware/auth.middleware");
 
 /**
  * @swagger
@@ -32,7 +33,7 @@ const uploadMiddleware = require("../middleware/uploadImage");
  *             example:
  *               error: Internal Server Error
  */
-router.get("/", async (req, res) => {
+router.get("/", auth,async (req, res) => {
   try {
     const languages = await Language.find();
     res.status(200).json(languages);
@@ -76,7 +77,7 @@ router.get("/", async (req, res) => {
  *             example:
  *               error: Internal Server Error
  */
-router.get("/:languageId", async (req, res) => {
+router.get("/:languageId", auth,async (req, res) => {
   const { languageId } = req.params;
 
   try {
@@ -92,7 +93,7 @@ router.get("/:languageId", async (req, res) => {
   }
 });
 
-router.get('/filter/:languageTitle', async (req, res) => {
+router.get('/filter/:languageTitle', auth,async (req, res) => {
   const { languageTitle } = req.params;
 
   try {

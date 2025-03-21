@@ -1,4 +1,4 @@
-const baseUrl = 'https://variable-sculptress-6789-e41a.onrender.com';
+const baseUrl = 'http://localhost:3000';
 
 const open = document.querySelector(".logo-menu");
 const close = document.querySelector(".logo-close");
@@ -7,17 +7,34 @@ const loginSignup = document.getElementById("resume-button-1");
 let proceedButton = document.getElementById("proceed-button");
 const username = document.getElementById("username");
 
+const userId = localStorage.getItem('userId');
+const token = localStorage.getItem('token');
+const timeContainer = document.getElementById('timeContainer');
+const recentQuiz = document.getElementById('recentquiz');
+const seeResultsButton = document.getElementById('see-results');
+
 function toggleMenu() {
     open.classList.toggle("hid");
     close.classList.toggle("hid");
     menu.classList.toggle("hid");
 }
 
+if (!localStorage.getItem('userId')) {
+    window.location.href = 'login.html';
+}
+
 async function fetchUserData() {
     try {
-        const response = await fetch(`${baseUrl}/users/user/${userId}`);
+        const response = await fetch(`${baseUrl}/users/user/${userId}`,{
+            headers: {
+                "Authorization": `Bearer ${token}`,
+            }
+        });
         const data = await response.json();
-
+        localStorage.setItem('totalScoreOfUser', data.totalScore);
+        localStorage.setItem('name', data.username);
+        localStorage.setItem('userProfileImage', data.image);
+        localStorage.setItem('role',data.role)
         const username = data.username;
         const image = data.image;
 
@@ -36,15 +53,17 @@ async function fetchUserData() {
     }
 }
 
-const userId = localStorage.getItem('userId');
 fetchUserData();
 
 function fetchData() {
-    fetch(`${baseUrl}/languages`)
+    fetch(`${baseUrl}/languages`,{
+        headers: {
+            "Authorization": `Bearer ${token}`,
+        }
+    })
         .then(response => response.json())
         .then(data => {
             const langContainer = document.getElementById('lang-container');
-            console.log(data);
             data.forEach(language => {
                 const langCard = document.createElement('div');
                 langCard.className = 'lang-card';
@@ -118,12 +137,6 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    const userId = localStorage.getItem('userId');
-    const token = localStorage.getItem('token');
-    const timeContainer = document.getElementById('timeContainer');
-    const recentQuiz = document.getElementById('recentquiz');
-    const seeResultsButton = document.getElementById('see-results');
-
     if (userId && token) {
         fetch(`${baseUrl}/results/${userId}`, {
             headers: {
@@ -132,8 +145,6 @@ document.addEventListener('DOMContentLoaded', function () {
         })
             .then(response => response.json())
             .then(historyData => {
-                console.log('History Data:', historyData);
-
                 if (historyData.length > 0) {
                     const latestHistory = historyData[historyData.length - 1];
                     const date = new Date(latestHistory.date);
@@ -143,7 +154,6 @@ document.addEventListener('DOMContentLoaded', function () {
                     timeContainer.textContent = `${formattedDate}`
 
                     seeResultsButton.addEventListener('click', function () {
-                        console.log('See Results button clicked');
                         window.location.href = `history.html`;
                     });
                 } else {
