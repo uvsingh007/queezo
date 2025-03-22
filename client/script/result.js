@@ -4,7 +4,7 @@ const unanswered = document.getElementById("unanswered");
 const incorrectAnswer = document.getElementById("incorrect-answer");
 const score = document.getElementById("score");
 const msg = document.getElementById("message");
-const backButton = document.getElementById("")
+const backButton = document.getElementById("done-button")
 
 const correctAns = localStorage.getItem("correctAnswer") / 10;
 const incorrectAns = localStorage.getItem("incorrectAnswer") / 10;
@@ -42,3 +42,7 @@ function calculateResultTitle(score) {
     return "Surprised?";
   }
 }
+
+backButton.addEventListener("click",()=>{
+  window.location.href="./../pages/dashboard.html"
+})

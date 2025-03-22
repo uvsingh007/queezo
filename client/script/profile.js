@@ -221,7 +221,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const userId = localStorage.getItem("userId");
 
   const userData = await fetchUserData(userId);
-
+  localStorage.setItem("userProfileImage",userData.image)
   const initialScore = userData.totalScore;
   const badgesArray = document.querySelectorAll(" .badge ");
 

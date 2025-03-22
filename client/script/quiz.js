@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
   submitButton.addEventListener("click", handleOptionSubmission);
   nextButton.addEventListener("click", handleNextButtonClick);
-  window.handleNextButtonClick = handleNextButtonClick;
+  // window.handleNextButtonClick = handleNextButtonClick;
 
   await fetchQuestions(language);
 
@@ -94,8 +94,10 @@ document.addEventListener("DOMContentLoaded", async function () {
     clearOptionSelection();
     resetOptionsContainers();
     codeContainer.innerHTML = "";
-    resetTimer();
+    // resetTimer();
     updateProgressBar();
+    currentQuestion= questions[currentQuestionIndex];
+    rightAnswer.push(currentQuestion.options[currentQuestion.answerIndex]);
     currentQuestionIndex++;
 
     if (currentQuestionIndex < Math.min(10, questions.length)) {
@@ -406,7 +408,7 @@ document.addEventListener("DOMContentLoaded", async function () {
       languageName: localStorage.getItem("lang"),
       recordingPath: resultDataz.recordingPath,
     };
-    console.log(resultData);
+
     localStorage.setItem("resultData", JSON.stringify(resultData));
 
     try {
@@ -497,30 +499,30 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
   }
 
-  function askForScreenShareReady() {
-    console.log("Entering askForScreenShareReady");
-    return new Promise(function (resolve) {
-      try {
-        const isReady = confirm(
-          "Are you ready to share your screen? Click OK when ready."
-        );
+  // function askForScreenShareReady() {
+  //   console.log("Entering askForScreenShareReady");
+  //   return new Promise(function (resolve) {
+  //     try {
+  //       const isReady = confirm(
+  //         "Are you ready to share your screen? Click OK when ready."
+  //       );
 
-        if (isReady || isReady === undefined) {
-          console.log("Resolved with true in askForScreenShareReady");
-          resolve(true);
-        } else {
-          console.log("Resolved with false in askForScreenShareReady");
-          resolve(false);
-        }
-      } catch (error) {
-        console.error("Error in askForScreenShareReady:", error);
-        console.log(
-          "Resolved with false in askForScreenShareReady (error case)"
-        );
-        resolve(false);
-      }
-    });
-  }
+  //       if (isReady || isReady === undefined) {
+  //         console.log("Resolved with true in askForScreenShareReady");
+  //         resolve(true);
+  //       } else {
+  //         console.log("Resolved with false in askForScreenShareReady");
+  //         resolve(false);
+  //       }
+  //     } catch (error) {
+  //       console.error("Error in askForScreenShareReady:", error);
+  //       console.log(
+  //         "Resolved with false in askForScreenShareReady (error case)"
+  //       );
+  //       resolve(false);
+  //     }
+  //   });
+  // }
 
   function accessCamera() {
     return new Promise(function (resolve, reject) {
@@ -546,20 +548,20 @@ document.addEventListener("DOMContentLoaded", async function () {
   }
 
   // Function to access screen share
-  function accessScreenShare() {
-    return new Promise(function (resolve, reject) {
-      navigator.mediaDevices
-        .getDisplayMedia({ video: true })
-        .then(function (stream) {
-          // ... (any relevant code)
-          resolve();
-        })
-        .catch(function (error) {
-          console.error("Error accessing screen share:", error);
-          reject(error);
-        });
-    });
-  }
+  // function accessScreenShare() {
+  //   return new Promise(function (resolve, reject) {
+  //     navigator.mediaDevices
+  //       .getDisplayMedia({ video: true })
+  //       .then(function (stream) {
+  //         // ... (any relevant code)
+  //         resolve();
+  //       })
+  //       .catch(function (error) {
+  //         console.error("Error accessing screen share:", error);
+  //         reject(error);
+  //       });
+  //   });
+  // }
 
   // Make Draggable function
   function makeDraggable(element) {

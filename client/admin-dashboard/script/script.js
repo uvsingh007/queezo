@@ -129,33 +129,12 @@ document.addEventListener("DOMContentLoaded", async function () {
 
 const fetchData = async () => {
   try {
-    // const [questions, users, quizPlayed] = await Promise.all([
-    //   fetch(`${apiUrl}/questions`, {
-    //     headers: {
-    //       Authorization: `Bearer ${token}`,
-    //     },
-    //   }).then((response) => response.json()),
-    //   fetch(`${apiUrl}/user/users`, {
-    //     headers: {
-    //       Authorization: `Bearer ${token}`,
-    //     },
-    //   }).then((response) => response.json()),
-    //   fetch(`${apiUrl}/results`, {
-    //     headers: {
-    //       Authorization: `Bearer ${token}`,
-    //     },
-    //   }).then((response) => response.json()),
-    // ]);
-    // console.log(questions, users, quizPlayed);
-
     const ques = await fetch(`${apiUrl}/questions`, {
       headers: {
         Authorization: `Bearer ${token}`,
       },
     });
-
     const Quedata = await ques.json();
-    // =============================================
     const users = await fetch(`${apiUrl}/users/user`, {
       headers: {
         Authorization: `Bearer ${token}`,
@@ -164,7 +143,6 @@ const fetchData = async () => {
 
     const userData = await users.json();
 
-    // =========================================================
     const quizPlayed = await fetch(`${apiUrl}/results`, {
       headers: {
         Authorization: `Bearer ${token}`,
@@ -172,7 +150,6 @@ const fetchData = async () => {
     });
 
     const quizData = await quizPlayed.json();
-    console.log(quizData);
     document.getElementById("total-question").textContent = Quedata.msg.length;
     document.getElementById("total-users").textContent = userData.length;
     document.getElementById("total-quiz-played").textContent = quizData.length;
