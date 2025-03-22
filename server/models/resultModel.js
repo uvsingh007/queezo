@@ -5,7 +5,7 @@ const resultSchema = new mongoose.Schema({
     type: String,
     default: "pending"
   },
-  userId: { type: String, required: true },
+  userId: { type: mongoose.mongoose.Schema.Types.ObjectId, ref:"users", required: true },
   questions: [{ type: String }], 
   answers: [{ type: String }], 
   correctAnswers: [{ type: String }], 

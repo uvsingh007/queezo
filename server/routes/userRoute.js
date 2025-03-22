@@ -165,9 +165,6 @@ userRouter.post(
       const passwordRegex =
         /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$/;
 
-      console.log("Password:", password);
-      console.log("Regex Test Result:", passwordRegex.test(password));
-
       if (!passwordRegex.test(password)) {
         return res.status(409).json({
           success: false,
@@ -305,8 +302,8 @@ userRouter.get("/sort");
  *             example:
  *               message: "Error details"
  */
-userRouter.get("/logout", async (req, res) => {
-  const token = req.cookies.token;
+userRouter.get("/logout", auth,async (req, res) => {
+  const token = req?.cookies?.token || req?.headers?.authorization?.split(" ")?.[1];
   try {
     const logout = new BlacklistModel({ token });
     await logout.save();
