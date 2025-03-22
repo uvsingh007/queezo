@@ -1,5 +1,9 @@
 
 document.addEventListener('DOMContentLoaded', async () => {
+  const role = localStorage.getItem("role")
+  if(role!=="Admin"){
+    window.location.href="./../../pages/dashboard.html"
+  }
     const languageList = document.getElementById('language-list');
     
     const response = await fetch('http://localhost:3000/languages');

@@ -4,6 +4,11 @@ const historyContainer = document.querySelector('.history-container');
 const token = localStorage.getItem('token');
 const dashCont = document.getElementById('dash-cont')
 let users;
+const role = localStorage.getItem("role")
+
+if(role!=="Admin"){
+  window.location.href="./../../pages/dashboard.html"
+}
 
 async function fetchUsers(){
     try{

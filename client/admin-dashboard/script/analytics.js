@@ -1,10 +1,14 @@
 const totalLanguage = document.getElementById("totalLanguage");
 const totalQuestion = document.getElementById("totalQuestion");
 const totalUsers = document.getElementById("totalUsers");
+const role = localStorage.getItem("role")
+
+if(role!=="Admin"){
+  window.location.href="./../../pages/dashboard.html"
+}
 
 const url = "http://localhost:3000";
 let token = localStorage.getItem("token");
-console.log(token);
 const fetchData = async (endpoint) => {
   try {
     const res = await fetch(`${url}/${endpoint}`, {

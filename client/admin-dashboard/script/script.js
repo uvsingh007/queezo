@@ -1,6 +1,11 @@
 const apiUrl = "http://localhost:3000";
 const userId = localStorage.getItem("userId");
 const token = localStorage.getItem("token");
+const role = localStorage.getItem("role")
+
+if(role!=="Admin"){
+  window.location.href="./../../pages/dashboard.html"
+}
 
 const body = document.querySelector("body"),
   modeToggle = body.querySelector(".mode-toggle");
