@@ -77,8 +77,9 @@ backButton.addEventListener("click",()=>{
 })
 
 logoutButton.addEventListener("click",()=>{
-  localStorage.clear();
-  window.location.href="../index.html"
+  // localStorage.clear();
+  // window.location.href="../index.html"
+  logout()
 })
 
 function updateRank(data){
@@ -342,6 +343,27 @@ async function uploadProfilePicture() {
     }
   } catch (error) {
     console.error('Error uploading profile picture:', error);
+  }
+}
+
+async function logout() {
+  try{
+    const logoutuser= await fetch(`${url}/users/logout`,{
+      // method:"POST",
+      headers: {
+        "Authorization": `Bearer ${token}`,
+        "Content-type": "application/json"
+      }
+  });
+    const res = await logoutuser.json();
+    // if(res.statusCode === 200){
+      localStorage.clear();
+      window.location.href = "../index.html";
+    // }
+  }
+  catch(err){
+    console.log(err);
+    window.location.href = "../index.html";
   }
 }
 
