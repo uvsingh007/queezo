@@ -1,4 +1,7 @@
 document.addEventListener("DOMContentLoaded", function () {
+  if (!localStorage.getItem('token')) {
+    window.location.href = 'login.html';
+  } 
     const storedResultsData = localStorage.getItem("resultData");
 
     const dashboardButton = document.getElementById("dashboard-button");

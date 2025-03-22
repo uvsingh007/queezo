@@ -17,6 +17,10 @@ incorrectAnswer.innerHTML = incorrectAns;
 let totalAttemptedQuestion = correctAns + incorrectAns;
 unanswered.innerHTML = Math.abs(10 - totalAttemptedQuestion);
 
+if (!localStorage.getItem('token')) {
+  window.location.href = 'login.html';
+} 
+
 checkAnswer.addEventListener("click", () => {
   window.location.href = "../pages/review.html";
 });

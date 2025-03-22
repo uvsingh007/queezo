@@ -13,6 +13,10 @@ const timeContainer = document.getElementById('timeContainer');
 const recentQuiz = document.getElementById('recentquiz');
 const seeResultsButton = document.getElementById('see-results');
 
+if (!localStorage.getItem('token')) {
+    window.location.href = 'login.html';
+} 
+
 function toggleMenu() {
     open.classList.toggle("hid");
     close.classList.toggle("hid");

@@ -4,6 +4,10 @@ const historyContainer = document.querySelector('.history-container');
 const token = localStorage.getItem('token');
 const backButton =  document.getElementById("back-button");
 
+if (!localStorage.getItem('token')) {
+    window.location.href = 'login.html';
+} 
+
 backButton.addEventListener("click",()=>{
     window.history.back();
 })

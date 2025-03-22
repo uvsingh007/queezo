@@ -30,6 +30,10 @@ username.innerHTML = localStorage.getItem("name");
 point.innerHTML = localStorage.getItem("totalScoreOfUser");
 userProfileImage.src = `${url}/${localStorage.getItem("userProfileImage")||"../assets/images/boy.png"}`;
 
+if (!localStorage.getItem('token')) {
+  window.location.href = 'login.html';
+} 
+
 if(role=='Admin'){
   const adminButton = document.createElement("button");
   adminButton.className="admin-btn"
