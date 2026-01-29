@@ -47,7 +47,7 @@ router.get('/:userId' ,async (req, res) => {
   try {
     const userId = req.params;
     console.log(userId)
-    const results = await Result.find( userId );
+    const results = await Result.find( userId ).sort({ date: -1 });;
     res.status(200).json(results);
   } catch (error) {
     console.error(error);
